@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicio Posventa VAS Chacao - VOLGAN VOLKSWAGEN SERVICE</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vw-navy: #001E50;
+      --vw-blue: #0070D2;
+      --vw-blue-hover: #005FA8;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body id="appBody" class="min-h-screen flex flex-col justify-between">
+
+  <!-- ENCABEZADO CORPORATIVO -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo Volkswagen SVG -->
+        <div class="w-11 h-11 bg-[#001E50] rounded-xl flex items-center justify-center text-white shadow-sm ring-2 ring-blue-100 shrink-0">
+          <svg viewBox="0 0 100 100" class="w-7 h-7 stroke-current fill-none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" />
+            <path d="M31 19 L50 56 L69 19" />
+            <path d="M21 36 L41 79 L50 61 L59 79 L79 36" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Servicio Posventa VAS Chacao
+          </h1>
+          <p class="text-[11px] font-bold tracking-wider uppercase text-slate-500">
+            Taller Autorizado <span class="text-[#001E50]">VOLGAN VOLKSWAGEN SERVICE</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
+        <button id="btnVolverInicio" onclick="mostrarSelectorSede()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-all cursor-pointer">
+          <i class="ph-bold ph-arrow-left text-sm"></i>
+          Cambiar Ubicación
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Taller Abierto | Citas Disponibles
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANTALLA DE INGRESO: SELECCIÓN DE TALLER (2 BOTONES) -->
+  <section id="landingSelectorView" class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="max-w-3xl w-full text-center space-y-8">
+      <div class="space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-[#001E50] border border-sky-300">
+          Servicio Posventa Oficial Volkswagen Chacao
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+          ¿Dónde deseas realizar tu servicio de mantenimiento?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+          Selecciona una opción para consultar cotizaciones y agendar cita en nuestro taller autorizado de Caracas o ubicar concesionarios en el resto del país.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto pt-2">
+        <!-- BOTÓN 1: TALLER EN CARACAS -->
+        <button onclick="abrirTallerCaracas()" class="group p-7 rounded-2xl bg-[#001E50] hover:bg-slate-900 text-white border-2 border-[#001E50] hover:border-[#0070D2] shadow-lg hover:shadow-xl transition-all text-left flex flex-col justify-between gap-6 cursor-pointer">
+          <div class="flex items-center justify-between w-full">
+            <div class="w-12 h-12 rounded-xl bg-[#0070D2] text-white flex items-center justify-center shadow-sm">
+              <i class="ph-bold ph-wrench text-2xl"></i>
+            </div>
+            <i class="ph-bold ph-arrow-right text-xl text-sky-400 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+          <div>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-sky-400 mb-1">
+              VAS Chacao • VOLGAN
+            </span>
+            <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              Taller en Caracas
+            </span>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Consulta precios por modelo y kilometraje, desglose de repuestos y agenda tu cita en línea.
+            </p>
+          </div>
+        </button>
+
+        <!-- BOTÓN 2: TALLERES A NIVEL NACIONAL -->
+        <a href="https://www.volkswagen.com.ve/es/formularios/contacto.html?---=%7B%22formularios_contacto_featureappsection%40%24dealer-selector%22%3A%22%2F%3Fzoom%3D5%26lat%3D10.67573%26lng%3D-71.60882%22%7D" target="_blank" rel="noopener noreferrer" class="group p-7 rounded-2xl bg-white hover:bg-sky-50/40 text-slate-900 border-2 border-slate-200 hover:border-[#001E50] shadow-sm hover:shadow-lg transition-all text-left flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between w-full">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-[#0070D2] text-[#001E50] group-hover:text-white flex items-center justify-center transition-colors">
+              <i class="ph-bold ph-map-pin text-2xl"></i>
+            </div>
+            <i class="ph-bold ph-arrow-up-right text-xl text-slate-400 group-hover:text-[#001E50] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+          </div>
+          <div>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+              Red Oficial Venezuela
+            </span>
+            <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">
+              Talleres a nivel nacional
+            </span>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              Explora el directorio oficial de concesionarios y centros de servicio autorizados Volkswagen en todo el país.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL (COTIZADOR TALLER EN CARACAS - OCULTO AL INICIO) -->
+  <main id="caracasQuoterView" class="hidden max-w-6xl mx-auto px-4 py-7 flex-1 w-full space-y-7">
+
+    <!-- SECCIÓN DE BIENVENIDA -->
+    <section class="text-center max-w-2xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        Cotiza y Agenda tu Plan de Mantenimiento Volkswagen
+      </h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">
+        Selecciona tu modelo y el kilometraje actual de tu vehículo para calcular automáticamente el plan correspondiente, repuestos homologados y cotización oficial.
+      </p>
+    </section>
+
+    <!-- PASO 1: SELECTOR DE MODELO -->
+    <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-6 h-6 rounded-full bg-[#001E50] text-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+        <h3 class="font-bold text-slate-900 text-base sm:text-lg">Selecciona el Modelo de tu Vehículo</h3>
+      </div>
+      <div id="modelContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
+        <!-- Render dinámico -->
+      </div>
+    </section>
+
+    <!-- PASO 2: SELECTOR INTELIGENTE DE KILOMETRAJE Y PAQUETE -->
+    <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#001E50] text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+          <h3 class="font-bold text-slate-900 text-base sm:text-lg">Indica el Kilometraje de tu Vehículo</h3>
+        </div>
+        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md self-start sm:self-auto">
+          El plan se asigna automáticamente según el km
+        </span>
+      </div>
+
+      <!-- Selector rápido de Kilometraje + Input exacto -->
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label for="kmExactInput" class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+            <i class="ph-bold ph-gauge text-base text-[#0070D2]"></i>
+            Kilometraje actual o próximo servicio:
+          </label>
+          <div class="relative w-full sm:w-56">
+            <input
+              type="number"
+              id="kmExactInput"
+              min="1000"
+              max="300000"
+              step="500"
+              placeholder="Ej: 40000"
+              oninput="handleExactKmInput(this.value)"
+              class="w-full pl-3.5 pr-10 py-2 text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0070D2] focus:border-[#001E50]"
+            />
+            <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-400">km</span>
+          </div>
+        </div>
+
+        <!-- Chips de intervalos estándar -->
+        <div>
+          <p class="text-[11px] font-semibold text-slate-500 mb-2">O haz clic en el intervalo más cercano:</p>
+          <div id="kmGridSelector" class="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-10 gap-1.5">
+            <!-- Botones de 5.000 km a 100.000 km renderizados por JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de los 5 Paquetes (sincronizadas con el km seleccionado) -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Plan de Mantenimiento Asignado:</p>
+        <div id="tierContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Render dinámico de los 5 paquetes -->
+        </div>
+      </div>
+
+      <!-- Selector Opcional de Inyectores para Nivel 2 -->
+      <div id="injectorToggleContainer" class="hidden pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-sky-50/70 border border-sky-200/80 p-4 rounded-xl">
+        <div class="text-sm">
+          <p class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="ph-bold ph-sliders text-[#0070D2]"></i> Servicio de Inyectores (Opcional):
+          </p>
+          <p class="text-xs text-slate-600 mt-0.5">Incluye desmontaje, limpieza por ultrasonido y kit de microfiltros/o-rings.</p>
+        </div>
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 shrink-0 w-full sm:w-auto">
+          <button id="btnSinIny" onclick="setInjectorOption(false)" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-semibold transition-colors">
+            Sin Limpieza Iny.
+          </button>
+          <button id="btnConIny" onclick="setInjectorOption(true)" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-semibold transition-colors">
+            Con Limpieza Iny.
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3: DETALLE COMPLETO Y TOTALES -->
+    <section id="quoteDetailSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-6 bg-[#001E50] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Cotización Oficial Volkswagen</span>
+            <span id="selectedKmBadge" class="text-xs font-bold bg-blue-950 text-sky-100 px-2.5 py-0.5 rounded-full border border-sky-400/30">
+              Kilometraje: 5.000 km
+            </span>
+          </div>
+          <h4 id="detailTitle" class="text-xl sm:text-2xl font-extrabold mt-1.5">Volkswagen T-Cross — Preventivo Básico</h4>
+          <p id="detailSubtitle" class="text-xs text-sky-200/80 mt-1">Duración estimada en taller: 1.5 horas</p>
+        </div>
+
+        <div class="flex items-stretch">
+          <!-- Total del Servicio -->
+          <div class="w-full sm:w-auto bg-[#0070D2] text-white px-6 py-3 rounded-xl text-right min-w-[210px] shadow-md border border-sky-400/30">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sky-100">Total Estimado del Servicio</span>
+            <div class="flex items-baseline justify-end gap-1 mt-0.5">
+              <span id="totalPriceDisplay" class="text-2xl sm:text-3xl font-extrabold tracking-tight">$291,86</span>
+            </div>
+            <span class="block text-[11px] font-semibold text-sky-100 mt-0.5">
+              Repuestos + Mano de Obra (IVA 16% incl.)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESGLOSE DE REPUESTOS Y DIAGNÓSTICOS -->
+      <div class="p-5 sm:p-6 space-y-6">
+        <div>
+          <h5 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <i class="ph-bold ph-wrench text-[#0070D2] text-base"></i> Repuestos Homologados, Insumos y Mano de Obra
+          </h5>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Concepto / Repuesto</th>
+                  <th class="py-3 px-4 text-center">Cant.</th>
+                  <th class="py-3 px-4 text-right">Precio Base</th>
+                </tr>
+              </thead>
+              <tbody id="billableItemsTbody" class="divide-y divide-slate-100">
+                <!-- Filas renderizadas por JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <i class="ph-bold ph-check-circle text-emerald-600 text-base"></i> Diagnósticos e Inspecciones de Seguridad Incluidas
+          </h5>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="diagnosticItemsContainer">
+            <!-- Puntos de revisión con etiqueta INCLUIDO -->
+          </div>
+        </div>
+
+        <!-- BOTÓN DE ACCIÓN PRINCIPAL: AGENDAR CITA DIRECTO -->
+        <div class="pt-6 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-slate-500 space-y-1">
+            <p>* Los trabajos o productos adicionales se realizan según las necesidades del vehículo y previa aprobación del cliente.</p>
+            <p>* Centro Automotriz Volgan, Av. Nueva Granada / Servicio Posventa VAS Chacao.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
+            <a id="whatsappContextualBtn" href="#" target="_blank" class="w-full sm:w-auto px-5 py-3.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-sm">
+              <i class="ph-bold ph-whatsapp-logo text-lg text-emerald-600"></i>
+              Consultar Plan
+            </a>
+            <button onclick="agendarEnCalendlyDirecto()" class="w-full sm:w-auto px-7 py-3.5 bg-[#001E50] hover:bg-slate-900 text-white font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+              <i class="ph-bold ph-calendar-check text-xl text-sky-400"></i>
+              Agendar Cita (<span id="btnKmLabel">5.000 km</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELLOS DE GARANTÍA VOLKSWAGEN -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3">
+        <i class="ph-fill ph-seal-check text-2xl text-[#0070D2] mt-0.5 shrink-0"></i>
+        <div>
+          <h6 class="font-bold text-sm text-slate-900">Repuestos 100% Homologados</h6>
+          <p class="text-xs text-slate-500 mt-0.5">Aceite 5W40 sintético y filtros con especificación oficial Volkswagen.</p>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3">
+        <i class="ph-fill ph-certificate text-2xl text-[#0070D2] mt-0.5 shrink-0"></i>
+        <div>
+          <h6 class="font-bold text-sm text-slate-900">Diagnóstico Computarizado</h6>
+          <p class="text-xs text-slate-500 mt-0.5">Escáner especializado VAG y técnicos avalados para modelos VW.</p>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3">
+        <i class="ph-fill ph-shield-check text-2xl text-emerald-600 mt-0.5 shrink-0"></i>
+        <div>
+          <h6 class="font-bold text-sm text-slate-900">Garantía de Taller</h6>
+          <p class="text-xs text-slate-500 mt-0.5">Transparencia en cada punto de revisión con respaldo en taller autorizado.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR FIJA EN MÓVILES (STICKY BOTTOM BAR) -->
+  <div id="mobileStickyBar" class="hidden fixed bottom-0 inset-x-0 bg-[#001E50] text-white border-t border-blue-900 px-4 py-3 z-40 shadow-2xl flex items-center justify-between gap-3">
+    <div>
+      <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300">Total Estimado • <span id="mobileBarKm">5.000 km</span></span>
+      <div class="flex items-baseline gap-1.5">
+        <span id="mobileBarPrice" class="text-xl font-extrabold text-white">$291,86</span>
+      </div>
+    </div>
+    <button onclick="agendarEnCalendlyDirecto()" class="px-4 py-2.5 bg-[#0070D2] hover:bg-[#005FA8] text-white font-extrabold rounded-xl text-xs flex items-center gap-1.5 shadow-sm shrink-0">
+      <i class="ph-bold ph-calendar-check text-base"></i>
+      Agendar Cita
+    </button>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE CONSULTA POR WHATSAPP (ESCRITORIO) -->
+  <a id="floatingWhatsappBtn" href="https://wa.me/584228606000" target="_blank" class="hidden fixed bottom-6 right-6 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-lg items-center gap-2 z-50 text-xs font-bold transition-all hover:scale-105">
+    <i class="ph-bold ph-whatsapp-logo text-xl"></i>
+    <span>¿Dudas? Chatea al +58 422 860 6000</span>
+  </a>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 Servicio Posventa VAS Chacao — Taller Autorizado VOLGAN VOLKSWAGEN SERVICE.</p>
+      <div class="flex items-center gap-4">
+        <span>Atención directa: +58 422 860 6000</span>
+        <span>•</span>
+        <a href="https://calendly.com/renaultchacao/servicios" target="_blank" class="text-slate-900 font-semibold underline">Portal Calendly</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LÓGICA JAVASCRIPT CON DATOS ACTUALIZADOS DE VOLKSWAGEN -->
+  <script>
+    const STANDARD_KM_INTERVALS = [
+      5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000,
+      55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000
+    ];
+
+    const VW_MODELS = {
+      tcross: {
+        name: "Volkswagen T-Cross",
+        badge: "SUV Compacto"
+      },
+      tera: {
+        name: "Volkswagen Tera",
+        badge: "SUV Urbano"
+      },
+      virtus: {
+        name: "Volkswagen Virtus",
+        badge: "Sedán"
+      }
+    };
+
+    const VW_TIERS = {
+      t1: {
+        id: 't1',
+        name: "Preventivo Básico",
+        kmSummary: "5k | 15k | 25k... hasta 95k",
+        defaultKm: 5000,
+        duration: "1.5 horas",
+        icon: "ph-shield-check",
+        manoObra: 67.50,
+        totalConIvaExact: 291.86,
+        items: [
+          { name: "Aceite 5W40", qty: 5, price: 130 },
+          { name: "Filtro de aceite", qty: 1, price: 33 },
+          { name: "Engine clean", qty: 1, price: 18 },
+          { name: "Líquido limpia parabrisas", qty: 1, price: 4 }
+        ],
+        diagnostics: [
+          "Diagnóstico de 40 puntos", "Cambio de aceite", "Diagnóstico de batería",
+          "Diagnóstico computarizado", "Funcionamiento y engrase de cerraduras"
+        ]
+      },
+      t2: {
+        id: 't2',
+        name: "Mantenimiento Mayor",
+        kmSummary: "10k | 30k | 50k | 70k | 90k",
+        defaultKm: 10000,
+        duration: "2.5 a 3.5 horas",
+        icon: "ph-wrench",
+        hasInjectorOption: true,
+        manoObraSinIny: 157.50,
+        manoObraConIny: 334.80,
+        totalSinInyExact: 499.26,
+        totalConInyExact: 762.93,
+        items: [
+          { name: "Aceite 5W40", qty: 5, price: 130 },
+          { name: "Filtro de aceite", qty: 1, price: 33 },
+          { name: "Engine clean", qty: 1, price: 16 },
+          { name: "Líquido limpia parabrisas", qty: 1, price: 4 },
+          { name: "Filtro de aire", qty: 1, price: 41 },
+          { name: "Filtro antipolen", qty: 1, price: 34 },
+          { name: "Spray limpia evaporador", qty: 1, price: 12 },
+          { name: "Limpia carburador", qty: 1, price: 12, onlyWithInjectors: true },
+          { name: "Kit de inyectores", qty: 1, price: 38, onlyWithInjectors: true }
+        ],
+        diagnostics: [
+          "Diagnóstico de 40 puntos", "Cambio de aceite", "Diagnóstico de batería",
+          "Diagnóstico computarizado", "Cambio de filtro de aire", "Revisión y ajuste de suspensión",
+          "Revisión del filtro de habitáculo", "Limpieza cuerpo de aceleración", "Limpieza de inyectores (según opción)",
+          "Funcionamiento y engrase de cerraduras", "Revisión y limpieza del sistema de frenos"
+        ]
+      },
+      t3: {
+        id: 't3',
+        name: "Servicio 20k / 100k",
+        kmSummary: "20.000 km | 100.000 km",
+        defaultKm: 20000,
+        duration: "3 a 3.5 horas",
+        icon: "ph-gauge",
+        manoObra: 197.10,
+        totalConIvaExact: 624.08,
+        items: [
+          { name: "Aceite 5W40", qty: 5, price: 130 },
+          { name: "Filtro de aceite", qty: 1, price: 33 },
+          { name: "Engine clean", qty: 1, price: 16 },
+          { name: "Líquido limpia parabrisas", qty: 1, price: 4 },
+          { name: "Filtro de aire", qty: 1, price: 41 },
+          { name: "Filtro antipolen", qty: 1, price: 34 },
+          { name: "Spray limpia evaporador", qty: 1, price: 12 },
+          { name: "Liga de freno DOT 4 250 ml", qty: 4, price: 68 }
+        ],
+        diagnostics: [
+          "Diagnóstico de 40 puntos", "Alineación, balanceo y rotación de ruedas", "Cambio de aceite",
+          "Diagnóstico de batería", "Diagnóstico computarizado", "Cambio de filtro de aire",
+          "Revisión y ajuste de suspensión", "Revisión del filtro de habitáculo", "Limpieza cuerpo de aceleración",
+          "Cambio del líquido refrigerante", "Funcionamiento y engrase de cerraduras", "Revisión y limpieza del sistema de frenos"
+        ]
+      },
+      t4: {
+        id: 't4',
+        name: "Servicio 40k / 80k",
+        kmSummary: "40.000 km | 80.000 km",
+        defaultKm: 40000,
+        duration: "4 a 5 horas",
+        icon: "ph-sparkle",
+        manoObra: 286.20,
+        totalConIvaExact: 931.59,
+        items: [
+          { name: "Aceite 5W40", qty: 5, price: 130 },
+          { name: "Filtro de aceite", qty: 1, price: 33 },
+          { name: "Engine clean", qty: 1, price: 16 },
+          { name: "Líquido limpia parabrisas", qty: 1, price: 4 },
+          { name: "Filtro de aire", qty: 1, price: 41 },
+          { name: "Filtro antipolen", qty: 1, price: 34 },
+          { name: "Spray limpia evaporador", qty: 1, price: 12 },
+          { name: "Liga de freno DOT 4 250 ml", qty: 4, price: 68 },
+          { name: "Aceite de caja", qty: 2, price: 64 },
+          { name: "Bujías", qty: 4, price: 112 }
+        ],
+        diagnostics: [
+          "Diagnóstico de 40 puntos", "Alineación, balanceo y rotación de ruedas", "Cambio de aceite",
+          "Diagnóstico de batería", "Diagnóstico computarizado", "Cambio de filtro de aire",
+          "Revisión y ajuste de suspensión", "Revisión del filtro de habitáculo", "Cambio de bujías",
+          "Cambio del líquido de freno", "Funcionamiento y engrase de cerraduras", "Revisión y limpieza del sistema de frenos",
+          "Cambio de aceite de transmisión AT/MT no CVT"
+        ]
+      },
+      t5: {
+        id: 't5',
+        name: "Servicio 60.000 km",
+        kmSummary: "60.000 km",
+        defaultKm: 60000,
+        duration: "4.5 a 5 horas",
+        icon: "ph-star",
+        manoObra: 237.30,
+        totalConIvaExact: 838.91,
+        items: [
+          { name: "Aceite 5W40", qty: 5, price: 130 },
+          { name: "Filtro de aceite", qty: 1, price: 33 },
+          { name: "Engine clean", qty: 1, price: 16 },
+          { name: "Líquido limpia parabrisas", qty: 1, price: 4 },
+          { name: "Filtro de aire", qty: 1, price: 41 },
+          { name: "Filtro antipolen", qty: 1, price: 34 },
+          { name: "Spray limpia evaporador", qty: 1, price: 12 },
+          { name: "Liga de freno DOT 4 250 ml", qty: 4, price: 68 },
+          { name: "Refrigerante", qty: 1, price: 15 },
+          { name: "Flush Radiador", qty: 1, price: 12 },
+          { name: "Material del taller", qty: 1, price: 12 },
+          { name: "Limpia carburador", qty: 1, price: 12 },
+          { name: "Kit de inyectores", qty: 1, price: 20 },
+          { name: "Correa de accesorios", qty: 1, price: 74 }
+        ],
+        diagnostics: [
+          "Diagnóstico de 40 puntos", "Alineación, balanceo y rotación de ruedas", "Cambio de aceite",
+          "Diagnóstico de batería", "Diagnóstico computarizado", "Cambio de filtro de aire",
+          "Revisión y ajuste de suspensión", "Revisión del filtro de habitáculo", "Cambio de bujías",
+          "Cambio del líquido refrigerante", "Funcionamiento y engrase de cerraduras", "Revisión y limpieza del sistema de frenos",
+          "Cambio de kit de distribución", "Cambio de correa de accesorios", "Limpieza cuerpo de aceleración",
+          "Descarbonización del sistema de admisión", "Desmontaje y limpieza de inyectores"
+        ]
+      }
+    };
+
+    let currentModelKey = 'tcross';
+    let currentKm = 5000;
+    let currentTierKey = 't1';
+    let includeInjectors = false;
+
+    function resolveTierFromKm(km) {
+      const rounded = Math.max(5000, Math.round(km / 5000) * 5000);
+      if (rounded % 10000 !== 0) {
+        return 't1';
+      }
+      const mod100 = rounded % 100000;
+      if (mod100 === 20000 || mod100 === 0) {
+        return 't3';
+      }
+      if (mod100 === 40000 || mod100 === 80000) {
+        return 't4';
+      }
+      if (mod100 === 60000) {
+        return 't5';
+      }
+      return 't2';
+    }
+
+    function formatCurrency(num) {
+      return '$' + num.toFixed(2).replace('.', ',');
+    }
+
+    function formatKm(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' km';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('kmExactInput').value = currentKm;
+      renderModelSelector();
+      renderKmGrid();
+      renderTierSelector();
+      updateDetailView();
+    });
+
+    function renderModelSelector() {
+      const container = document.getElementById('modelContainer');
+      container.innerHTML = '';
+
+      Object.keys(VW_MODELS).forEach(key => {
+        const model = VW_MODELS[key];
+        const isSelected = key === currentModelKey;
+
+        const btn = document.createElement('button');
+        btn.onclick = () => selectModel(key);
+        btn.className = `p-4 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
+          isSelected
+            ? 'border-[#001E50] bg-[#001E50] text-white shadow-md ring-2 ring-[#0070D2]/50'
+            : 'border-slate-200 bg-white hover:border-slate-400 text-slate-800'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="text-[11px] uppercase font-extrabold tracking-wider ${isSelected ? 'text-sky-400' : 'text-slate-400'}">
+              ${model.badge}
+            </span>
+            <i class="ph-bold ${isSelected ? 'ph-check-circle text-sky-400' : 'ph-car text-slate-400'} text-lg"></i>
+          </div>
+          <span class="font-extrabold text-sm sm:text-base leading-tight">${model.name}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectModel(key) {
+      currentModelKey = key;
+      renderModelSelector();
+      renderTierSelector();
+      updateDetailView();
+    }
+
+    function renderKmGrid() {
+      const container = document.getElementById('kmGridSelector');
+      container.innerHTML = '';
+
+      STANDARD_KM_INTERVALS.forEach(km => {
+        const isSelected = Number(currentKm) === km;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectStandardKm(km);
+        btn.className = `py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+          isSelected
+            ? 'bg-[#001E50] text-white border-[#001E50] shadow-sm ring-1 ring-sky-400'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-100'
+        }`;
+        btn.textContent = (km / 1000) + 'k';
+        btn.title = formatKm(km);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectStandardKm(km) {
+      currentKm = km;
+      document.getElementById('kmExactInput').value = km;
+      currentTierKey = resolveTierFromKm(km);
+      renderKmGrid();
+      renderTierSelector();
+      updateDetailView();
+    }
+
+    function handleExactKmInput(val) {
+      const parsed = parseInt(val, 10);
+      if (!isNaN(parsed) && parsed > 0) {
+        currentKm = parsed;
+        currentTierKey = resolveTierFromKm(parsed);
+        renderKmGrid();
+        renderTierSelector();
+        updateDetailView();
+      }
+    }
+
+    function renderTierSelector() {
+      const container = document.getElementById('tierContainer');
+      container.innerHTML = '';
+
+      Object.keys(VW_TIERS).forEach(tierId => {
+        const t = VW_TIERS[tierId];
+        const isSelected = t.id === currentTierKey;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => selectTierManually(t.id);
+        card.className = `p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
+          isSelected
+            ? 'border-[#0070D2] ring-2 ring-[#0070D2]/40 bg-sky-50/60 shadow-sm'
+            : 'border-slate-200 bg-white hover:border-slate-300 opacity-75 hover:opacity-100'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-extrabold text-slate-900 uppercase tracking-wide flex items-center gap-1">
+                <i class="ph-bold ${t.icon} text-[#0070D2] text-sm"></i> ${t.name}
+              </span>
+            </div>
+            <p class="font-bold text-slate-700 text-xs leading-snug">${t.kmSummary}</p>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between gap-1 flex-wrap">
+            <span class="text-[10px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full">
+              ${t.duration}
+            </span>
+            ${isSelected ? '<span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#001E50] text-white px-2 py-0.5 rounded">Seleccionado</span>' : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      const injectorContainer = document.getElementById('injectorToggleContainer');
+      if (currentTierKey === 't2') {
+        injectorContainer.classList.remove('hidden');
+        updateInjectorButtons();
+      } else {
+        injectorContainer.classList.add('hidden');
+      }
+    }
+
+    function selectTierManually(tierId) {
+      currentTierKey = tierId;
+      if (resolveTierFromKm(currentKm) !== tierId) {
+        currentKm = VW_TIERS[tierId].defaultKm;
+      }
+      document.getElementById('kmExactInput').value = currentKm;
+      renderKmGrid();
+      renderTierSelector();
+      updateDetailView();
+    }
+
+    function setInjectorOption(val) {
+      includeInjectors = val;
+      updateInjectorButtons();
+      updateDetailView();
+    }
+
+    function updateInjectorButtons() {
+      const btnSin = document.getElementById('btnSinIny');
+      const btnCon = document.getElementById('btnConIny');
+
+      if (!includeInjectors) {
+        btnSin.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-extrabold bg-[#001E50] text-white shadow-sm cursor-pointer";
+        btnCon.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-950 cursor-pointer";
+      } else {
+        btnSin.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-950 cursor-pointer";
+        btnCon.className = "flex-1 sm:flex-initial px-3.5 py-2 rounded-md text-xs font-extrabold bg-[#0070D2] text-white shadow-sm cursor-pointer";
+      }
+    }
+
+    const IVA_RATE = 0.16;
+
+    function calculateTierTotals(tier) {
+      const activeItems = tier.items.filter(it => !it.onlyWithInjectors || (currentTierKey === 't2' && includeInjectors));
+
+      let manoObra = 0;
+      let totalConIva = 0;
+
+      if (currentTierKey === 't2') {
+        manoObra = includeInjectors ? tier.manoObraConIny : tier.manoObraSinIny;
+        totalConIva = includeInjectors ? tier.totalConInyExact : tier.totalSinInyExact;
+      } else {
+        manoObra = tier.manoObra;
+        totalConIva = tier.totalConIvaExact;
+      }
+
+      return { activeItems, manoObra, totalBase: totalConIva };
+    }
+
+    function updateDetailView() {
+      const model = VW_MODELS[currentModelKey];
+      const tier = VW_TIERS[currentTierKey];
+      const { activeItems, manoObra, totalBase } = calculateTierTotals(tier);
+
+      const kmFormatted = formatKm(currentKm);
+      document.getElementById('selectedKmBadge').textContent = `Kilometraje: ${kmFormatted}`;
+      document.getElementById('detailTitle').textContent = `${model.name} — ${tier.name}`;
+      document.getElementById('detailSubtitle').textContent = `Duración estimada en taller: ${tier.duration}`;
+      document.getElementById('btnKmLabel').textContent = kmFormatted;
+
+      // Actualizar precio principal
+      document.getElementById('totalPriceDisplay').textContent = formatCurrency(totalBase);
+
+      // Actualizar barra fija móvil
+      document.getElementById('mobileBarKm').textContent = kmFormatted;
+      document.getElementById('mobileBarPrice').textContent = formatCurrency(totalBase);
+
+      // Actualizar enlace contextual de WhatsApp
+      const inyectorText = currentTierKey === 't2' ? (includeInjectors ? ' (con limpieza de inyectores)' : ' (sin limpieza de inyectores)') : '';
+      const waMessage = encodeURIComponent(
+        `Hola VOLGAN VAS Chacao, coticé en la web el ${tier.name}${inyectorText} para mi ${model.name} con ${kmFormatted} (${formatCurrency(totalBase)}). Quisiera aclarar ciertas dudas.`
+      );
+      const waUrl = `https://wa.me/584228606000?text=${waMessage}`;
+      document.getElementById('whatsappContextualBtn').href = waUrl;
+      document.getElementById('floatingWhatsappBtn').href = waUrl;
+
+      // Renderizar tabla de repuestos
+      const tbody = document.getElementById('billableItemsTbody');
+      tbody.innerHTML = '';
+
+      activeItems.forEach(it => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition-colors";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-medium text-slate-800">${it.name}</td>
+          <td class="py-3 px-4 text-center text-slate-600 font-semibold">${it.qty}</td>
+          <td class="py-3 px-4 text-right font-bold text-slate-900">${typeof it.price === 'number' ? formatCurrency(it.price) : it.price}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Fila de mano de obra
+      const trMo = document.createElement('tr');
+      trMo.className = "bg-sky-50/60 font-semibold";
+      const moLabel = currentTierKey === 't2'
+        ? `Mano de obra especializada (${includeInjectors ? 'Con Limpieza Iny.' : 'Sin Limpieza Iny.'})`
+        : 'Mano de obra especializada';
+      trMo.innerHTML = `
+        <td class="py-3 px-4 text-slate-950">${moLabel}</td>
+        <td class="py-3 px-4 text-center text-slate-600">1</td>
+        <td class="py-3 px-4 text-right font-extrabold text-[#001E50]">${formatCurrency(manoObra)}</td>
+      `;
+      tbody.appendChild(trMo);
+
+      // Renderizar diagnósticos incluidos
+      const diagContainer = document.getElementById('diagnosticItemsContainer');
+      diagContainer.innerHTML = '';
+      tier.diagnostics.forEach(diag => {
+        const div = document.createElement('div');
+        div.className = "flex items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-100 bg-slate-50/70 text-xs text-slate-700";
+        div.innerHTML = `
+          <div class="flex items-center gap-2">
+            <i class="ph-bold ph-check text-emerald-600 shrink-0"></i>
+            <span class="font-medium">${diag}</span>
+          </div>
+          <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded uppercase tracking-wider shrink-0">
+            Incluido
+          </span>
+        `;
+        diagContainer.appendChild(div);
+      });
+    }
+
+    function abrirTallerCaracas() {
+      document.getElementById('landingSelectorView').classList.add('hidden');
+      document.getElementById('caracasQuoterView').classList.remove('hidden');
+      document.getElementById('btnVolverInicio').classList.remove('hidden');
+      document.getElementById('mobileStickyBar').classList.remove('hidden');
+      document.getElementById('mobileStickyBar').classList.add('md:hidden');
+      document.getElementById('floatingWhatsappBtn').classList.add('md:flex');
+      document.getElementById('appBody').classList.add('pb-24', 'md:pb-0');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mostrarSelectorSede() {
+      document.getElementById('caracasQuoterView').classList.add('hidden');
+      document.getElementById('landingSelectorView').classList.remove('hidden');
+      document.getElementById('btnVolverInicio').classList.add('hidden');
+      document.getElementById('mobileStickyBar').classList.add('hidden');
+      document.getElementById('mobileStickyBar').classList.remove('md:hidden');
+      document.getElementById('floatingWhatsappBtn').classList.remove('md:flex');
+      document.getElementById('appBody').classList.remove('pb-24', 'md:pb-0');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function agendarEnCalendlyDirecto() {
+      const model = VW_MODELS[currentModelKey];
+      const tier = VW_TIERS[currentTierKey];
+      const { totalBase } = calculateTierTotals(tier);
+      const kmFormatted = formatKm(currentKm);
+      const inyectorText = currentTierKey === 't2'
+        ? (includeInjectors ? ' (Con Limpieza de Inyectores)' : ' (Sin Limpieza de Inyectores)')
+        : '';
+
+      const baseUrl = "https://calendly.com/renaultchacao/servicios";
+      const params = new URLSearchParams({
+        a1: model.name,
+        a2: kmFormatted,
+        description: `Vehículo: ${model.name} | Kilometraje: ${kmFormatted} | Plan: ${tier.name}${inyectorText} | Cotización: ${formatCurrency(totalBase)} | Taller Autorizado: Volgan (VAS Chacao)`
+      });
+
+      window.open(`${baseUrl}?${params.toString()}`, '_blank');
+    }
+  </script>
+</body>
+</html>
