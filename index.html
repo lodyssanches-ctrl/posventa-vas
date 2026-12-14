@@ -356,7 +356,7 @@
       <div class="flex items-center gap-4">
         <span>Atención directa: +58 422 860 6000</span>
         <span>•</span>
-        <a href="https://calendly.com/renaultchacao/servicios" target="_blank" class="text-slate-900 font-semibold underline">Portal Calendly</a>
+        <a href="https://calendly.com/vaschacao/servicios?month=2026-08&date=2026-08-26" target="_blank" class="text-slate-900 font-semibold underline">Portal Calendly</a>
       </div>
     </div>
   </footer>
@@ -839,14 +839,15 @@
         ? (includeInjectors ? ' (Con Limpieza de Inyectores)' : ' (Sin Limpieza de Inyectores)')
         : '';
 
-      const baseUrl = "https://calendly.com/renaultchacao/servicios";
+      const baseUrl = "https://calendly.com/vaschacao/servicios?month=2026-08&date=2026-08-26";
       const params = new URLSearchParams({
         a1: model.name,
         a2: kmFormatted,
         description: `Vehículo: ${model.name} | Kilometraje: ${kmFormatted} | Plan: ${tier.name}${inyectorText} | Cotización: ${formatCurrency(totalBase)} | Taller Autorizado: Volgan (VAS Chacao)`
       });
 
-      window.open(`${baseUrl}?${params.toString()}`, '_blank');
+      const separator = baseUrl.includes('?') ? '&' : '?';
+      window.open(`${baseUrl}${separator}${params.toString()}`, '_blank');
     }
   </script>
 </body>
